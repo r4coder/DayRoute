@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Plan a two-day Hyderabad trip and track your estimated budget.">
+    <title>Routeboard | Hyderabad Weekend Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="page-width header-content">
+            <a class="brand" href="#" aria-label="Routeboard home">
+                <span class="brand-mark" aria-hidden="true">↗</span>
+                DayRoute
+            </a>
+            <button class="button button-outline" id="copy-plan" type="button" disabled>Copy itinerary</button>
+        </div>
+    </header>
+
+    <main class="page-width">
+        <section class="hero" aria-labelledby="trip-title">
+            <div class="hero-content">
+                <p class="hero-location"><span aria-hidden="true">●</span> TELANGANA, INDIA</p>
+                <h1 id="trip-title">Hyderabad<br>for the weekend</h1>
+                <p>Find your stops, plan two days, and keep an eye on your budget.</p>
+                <a class="hero-link" href="#places-title">Explore places <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="hero-sun"></div>
+                <div class="hero-arch"></div>
+                <div class="hero-tower hero-tower-left"></div>
+                <div class="hero-tower hero-tower-right"></div>
+                <div class="hero-ground"></div>
+            </div>
+        </section>
+
+        <div class="workspace">
+            <section class="panel places-panel" aria-labelledby="places-title">
+                <div class="section-heading">
+                    <h2 id="places-title">Explore places</h2>
+                    <span id="place-count" class="section-detail" aria-live="polite"></span>
+                </div>
+
+                <label class="sr-only" for="place-search">Search places</label>
+                <input class="search-input" type="search" id="place-search" placeholder="Search by name or area…">
+                <div class="filters" id="filters" aria-label="Filter places" role="group">
+                    <button type="button" data-category="All" aria-pressed="true">All</button>
+                    <button type="button" data-category="Culture" aria-pressed="false">Culture</button>
+                    <button type="button" data-category="Outdoors" aria-pressed="false">Outdoors</button>
+                    <button type="button" data-category="Food" aria-pressed="false">Food</button>
+                </div>
+
+                <div class="place-list" id="place-list"></div>
+                <p class="sample-note">Sample costs per person, excluding transport.</p>
+            </section>
+
+            <div class="trip-column">
+                <section class="panel budget-panel" aria-labelledby="budget-title">
+                    <div class="budget-top">
+                        <div>
+                            <h2 id="budget-title">Trip budget</h2>
+                            <p class="budget-total" id="budget-total">₹0</p>
+                            <p class="budget-caption">Estimated total</p>
+                        </div>
+                        <form class="budget-form" id="budget-form">
+                            <label for="budget-limit">Budget limit (₹)</label>
+                            <div class="budget-controls">
+                                <input type="number" id="budget-limit" min="0" max="999999" step="1" required>
+                                <button class="button button-outline" type="submit">Set</button>
+                            </div>
+                        </form>
+                    </div>
+                    <progress id="budget-progress" aria-label="Share of budget used" max="1200" value="0"></progress>
+                    <p id="budget-message" class="budget-message" aria-live="polite"></p>
+                </section>
+
+                <section class="panel itinerary-panel" aria-labelledby="itinerary-title">
+                    <div class="section-heading itinerary-heading">
+                        <div>
+                            <h2 id="itinerary-title">Your itinerary</h2>
+                            <p class="section-detail" id="plan-count"></p>
+                        </div>
+                        <div class="plan-actions">
+                            <button class="button button-outline" id="load-example" type="button">Try an example</button>
+                            <button class="button button-outline" id="clear-plan" type="button" hidden>Clear plan</button>
+                        </div>
+                    </div>
+                    <div class="days" id="days"></div>
+                    <p class="save-note" id="save-note">Changes are saved in this browser.</p>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <p id="notice" class="notice" role="status"></p>
+
+    <dialog id="copy-dialog" aria-labelledby="copy-title">
+        <div class="section-heading">
+            <h2 id="copy-title">Copy your itinerary</h2>
+            <form method="dialog"><button class="button button-outline">Close</button></form>
+        </div>
+        <label for="itinerary-text">Select the text and copy it.</label>
+        <textarea id="itinerary-text" rows="8" readonly></textarea>
+    </dialog>
+</body>
+</html>
