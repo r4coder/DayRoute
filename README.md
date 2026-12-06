@@ -1,4 +1,4 @@
-# Dayroute
+# DayRoute
 
 **A weekend itinerary and budget planner for Hyderabad.**
 
